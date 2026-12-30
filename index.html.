@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAVRILA DIAGNOSTIC PRO</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#101820;
+color:#fff;
+font-family:Arial,sans-serif;
+}
+header{
+background:#172733;
+padding:22px 15px;
+text-align:center;
+border-bottom:2px solid #00c8ff;
+}
+h1{font-size:23px;color:#00c8ff;margin:0}
+header p{color:#aab8c2;font-size:12px}
+main{padding:15px;max-width:600px;margin:auto}
+.card{
+background:#1b2c39;
+padding:17px;
+margin:13px 0;
+border-radius:12px;
+border:1px solid #304554;
+}
+h2{font-size:17px;color:#00c8ff;margin-top:0}
+button{
+width:100%;
+padding:15px;
+margin:7px 0;
+border:0;
+border-radius:8px;
+background:#087da5;
+color:white;
+font-size:15px;
+font-weight:bold;
+}
+button:active{background:#00a9dc}
+.status{color:#ffbd55;font-weight:bold}
+.data{
+display:flex;
+justify-content:space-between;
+padding:9px 0;
+border-bottom:1px solid #304554;
+}
+small{color:#9eacb7}
+footer{text-align:center;color:#82939f;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>GAVRILA DIAGNOSTIC PRO</h1>
+<p>Профессиональная автомобильная диагностика</p>
+</header>
+
+<main>
+
+<div class="card">
+<h2>Состояние системы</h2>
+<p class="status" id="status">● Адаптер не подключён</p>
+<button onclick="connectOBD()">ПОДКЛЮЧИТЬ OBD2</button>
+<small>Подключение через Wi-Fi адаптер ELM327</small>
+</div>
+
+<div class="card">
+<h2>Диагностика двигателя</h2>
+<button onclick="showMessage('Диагностика двигателя')">Проверить двигатель</button>
+<button onclick="showMessage('Чтение ошибок ЭБУ')">Считать ошибки ЭБУ</button>
+<button onclick="showMessage('Параметры двигателя')">Текущие параметры</button>
+</div>
+
+<div class="card">
+<h2>Диагностика АКПП</h2>
+<button onclick="showMessage('Диагностика коробки передач')">Проверить АКПП</button>
+<button onclick="showMessage('Анализ переключений')">Анализ переключений</button>
+</div>
+
+<div class="card">
+<h2>Информация об автомобиле</h2>
+<div class="data"><span>Марка</span><span>---</span></div>
+<div class="data"><span>Модель</span><span>---</span></div>
+<div class="data"><span>VIN</span><span>---</span></div>
+</div>
+
+<div class="card">
+<h2>Помощник Гаврила AI</h2>
+<p>Интеллектуальный помощник механика.</p>
+<button onclick="showMessage('Помощник Гаврила будет подключён на следующем этапе')">ЗАПУСТИТЬ ГАВРИЛУ</button>
+</div>
+
+</main>
+
+<footer>
+GAVRILA DIAGNOSTIC PRO © 2026
+<br>Версия 0.1 — Первый прототип
+</footer>
+
+<script>
+function showMessage(message){
+alert(message+'\n\nМодуль будет реализован на следующем этапе.');
+}
+
+function connectOBD(){
+document.getElementById('status').innerText=
+'● Интерфейс подключения подготовлен. Адаптер пока не подключён.';
+alert('Следующий этап — реализация связи с Wi-Fi OBD2.');
+}
+</script>
+
+</body>
+</html>
