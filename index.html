@@ -1,1 +1,98 @@
-https://chatgpt.com/share/6b3561f8-1cd8-83eb-ad0d-c38638e327cc
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101820">
+<title>Gavrila Diagnostic Pro</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101820;color:#fff;font-family:Arial,sans-serif}
+header{background:#192c3c;padding:25px 18px;border-bottom:3px solid #00d6a5}
+h1{font-size:23px;color:#00d6a5;margin:0}
+header p{color:#a9bdcc;font-size:13px}
+main{max-width:650px;margin:auto;padding:16px}
+.card{background:#1b2b39;border:1px solid #34495b;border-radius:13px;padding:17px;margin-bottom:15px}
+h2{font-size:17px;margin:0 0 15px}
+.status{color:#ffbd4a;font-size:14px}
+button{width:100%;padding:15px;margin-top:10px;border:0;border-radius:9px;background:#00c99b;color:#08221c;font-weight:bold;font-size:15px}
+.secondary{background:#34495b;color:white}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.data{background:#101d29;padding:13px;border-radius:9px}
+.data small{color:#9bb0c0;font-size:12px}
+.data strong{display:block;color:#00d6a5;font-size:21px;margin-top:8px}
+#log,#errors{font-size:13px;line-height:1.7;white-space:pre-line}
+footer{text-align:center;color:#718797;padding:22px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>GAVRILA DIAGNOSTIC PRO</h1>
+<p>Professional Automotive Diagnostics</p>
+</header>
+<main>
+<div class="card">
+<h2>Подключение OBD2</h2>
+<div class="status" id="status">● Адаптер не подключён</div>
+<button onclick="connectOBD()">ПОДКЛЮЧИТЬ OBD2</button>
+<button class="secondary" onclick="disconnectOBD()">ОТКЛЮЧИТЬ</button>
+</div>
+
+<div class="card">
+<h2>Автомобиль</h2>
+<div class="grid">
+<div class="data"><small>Марка</small><strong>---</strong></div>
+<div class="data"><small>Двигатель</small><strong>---</strong></div>
+<div class="data"><small>VIN</small><strong>---</strong></div>
+<div class="data"><small>Протокол</small><strong>---</strong></div>
+</div>
+</div>
+
+<div class="card">
+<h2>Параметры двигателя</h2>
+<div class="grid">
+<div class="data"><small>Обороты RPM</small><strong id="rpm">---</strong></div>
+<div class="data"><small>Температура ОЖ</small><strong id="temp">---</strong></div>
+<div class="data"><small>Напряжение АКБ</small><strong id="voltage">---</strong></div>
+<div class="data"><small>Нагрузка</small><strong id="load">---</strong></div>
+</div>
+</div>
+
+<div class="card">
+<h2>Ошибки ЭБУ</h2>
+<button onclick="scan()">СЧИТАТЬ ОШИБКИ</button>
+<button class="secondary" onclick="clearErrors()">ОЧИСТИТЬ СПИСОК</button>
+<div id="errors">Ожидание подключения.</div>
+</div>
+
+<div class="card">
+<h2>Журнал диагностики</h2>
+<div id="log">Система готова к работе.</div>
+</div>
+</main>
+<footer>GAVRILA DIAGNOSTIC PRO © 2026</footer>
+<script>
+function log(message){
+document.getElementById("log").textContent+="\n"+message;
+}
+function connectOBD(){
+document.getElementById("status").textContent="● Адаптер не подключён";
+log("Запрошено подключение OBD2.");
+log("Ожидание настройки Wi-Fi адаптера.");
+}
+function disconnectOBD(){
+document.getElementById("status").textContent="● Адаптер не подключён";
+log("Соединение отключено.");
+}
+function scan(){
+document.getElementById("errors").textContent="Нет соединения с ЭБУ.";
+log("Сканирование невозможно: адаптер не подключён.");
+}
+function clearErrors(){
+document.getElementById("errors").textContent="Список очищен.";
+log("Список ошибок очищен.");
+}
+</script>
+</body>
+</html>
