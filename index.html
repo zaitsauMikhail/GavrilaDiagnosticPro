@@ -345,5 +345,59 @@ function askGavrila(){
 renderSensors();
 updateDemo();
 </script>
+<script type="module">
+import { SpeechRecognition } from 'https://esm.sh/@capacitor-community/speech-recognition@6.0.1?deps=@capacitor/core@6.2.0';
+
+window.startVoice = async function() {
+  const status = document.getElementById('voiceStatus');
+  const field = document.getElementById('voiceText');
+
+  try {
+    const permission = await SpeechRecognition.requestPermissions();
+
+    if (permission.speechRecognition !== 'granted') {
+      status.textContent = 'Разреши доступ к микрофону.';
+      return;
+    }
+
+    const available = await SpeechRecognition.available();
+
+    if (!available.available) {
+      status.textContent = 'Распознавание речи недоступно на телефоне.';
+      return;
+    }
+
+    status.textContent = 'Гаврила слушает тебя...';
+
+    const result = await SpeechRecognition.start({
+      language: 'ru-RU',
+      maxResults: 1,
+      partialResults: false,
+      popup: true
+    });
+
+    if (result.matches && result.matches.length) {
+      field.value = result.matches[0];
+      status.textContent = 'Речь распознана. Гаврила отвечает...';
+      window.askGavrila();
+    } else {
+      status.textContent = 'Не удалось распознать речь. Попробуй ещё раз.';
+    }
+  } catch (error) {
+    status.textContent = 'Ошибка голосового управления: ' + error.message;
+  }
+};
+
+window.stopVoice = async function() {
+  try {
+    await SpeechRecognition.stop();
+  } catch (error) {}
+  document.getElementById('voiceStatus').textContent =
+    'Голосовой режим выключен.';
+};
+</script>
+</body>
+</html>
+
 </body>
 </html>
