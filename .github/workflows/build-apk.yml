@@ -1,3 +1,4 @@
+
 name: Build GAVRILA DIAGNOSTIC PRO APK
 
 on:
@@ -33,6 +34,7 @@ jobs:
           npm init -y
           npm install @capacitor/core@6 @capacitor/android@6
           npm install --save-dev @capacitor/cli@6
+          npm install @capacitor-community/speech-recognition@6.0.1
           echo '{"appId":"com.gavrila.diagnosticpro","appName":"GAVRILA DIAGNOSTIC PRO","webDir":"www"}' > capacitor.config.json
           npx cap add android
           npx cap sync android
