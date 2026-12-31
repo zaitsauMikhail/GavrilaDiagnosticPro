@@ -3,46 +3,50 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#101318">
 <title>GAVRILA DIAGNOSTIC PRO</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101318;color:#f1f3f5;font-family:Arial,sans-serif}
-header{padding:20px;text-align:center;background:#171c23;border-bottom:1px solid #303741}
-header h1{font-size:21px;letter-spacing:1px;margin:0}
-header p{font-size:12px;color:#8995a3;margin:7px 0 0}
-main{max-width:650px;margin:auto;padding:16px}
+header{padding:18px;text-align:center;background:#171c23;border-bottom:1px solid #303741}
+header h1{font-size:20px;letter-spacing:1px;margin:0}
+header p{font-size:12px;color:#8995a3;margin:6px 0 0}
+main{max-width:680px;margin:auto;padding:15px}
 .screen{display:none}.screen.active{display:block}
-h2{font-size:19px;margin:12px 0 18px}
-p{color:#aab3bf;line-height:1.5}
-.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
-.circle{width:100%;aspect-ratio:1;border-radius:50%;border:3px solid #303b48;background:#1c242e;color:white;font-size:17px;font-weight:bold}
-.scan{border-color:#20c979}.manual{border-color:#e5a52b}.photo{border-color:#3999e9}
-.btn{width:100%;padding:14px;margin:7px 0;border:0;border-radius:10px;background:#273340;color:white;font-size:15px}
-.green{background:#087e4c}.blue{background:#1766a5}.red{background:#852d35}
-.back{background:none;border:0;color:#66b7ff;padding:10px 0;font-size:15px}
-input,select{width:100%;padding:14px;margin:7px 0;background:#1c242e;color:white;border:1px solid #394451;border-radius:9px;font-size:15px}
-.panel{background:#1a2028;border:1px solid #303944;border-radius:13px;padding:15px;margin:12px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.value{font-size:24px;font-weight:bold;color:#55d99a;margin-top:8px}
+h2{font-size:19px;margin:12px 0 16px}
+p{color:#aab3bf;line-height:1.45}
 .small{font-size:12px;color:#8995a3}
-.item{padding:14px;background:#202832;border-radius:10px;margin:8px 0;border:1px solid #303b46;cursor:pointer}
-.item strong{display:block;margin-bottom:6px}
-.bad{color:#ff7373}
-.photo-preview{width:100%;max-height:300px;object-fit:contain;border-radius:10px;margin-top:12px}
-textarea{width:100%;min-height:90px;background:#1c242e;color:white;border:1px solid #394451;border-radius:9px;padding:12px}
-footer{text-align:center;color:#66717d;font-size:11px;padding:25px}
-.status{font-size:12px;font-weight:bold;margin-top:8px}
-.range{height:8px;background:#303944;border-radius:8px;overflow:hidden;margin-top:10px}
-.range span{display:block;height:100%;width:0;background:#64748b}
+.back{background:none;border:0;color:#66b7ff;padding:10px 0;font-size:15px}
+input,select{width:100%;padding:13px;margin:6px 0;background:#1c242e;color:white;border:1px solid #394451;border-radius:9px;font-size:15px}
+button{cursor:pointer}
+.btn{width:100%;padding:14px;margin:6px 0;border:0;border-radius:10px;background:#273340;color:white;font-size:15px}
+.green{background:#087e4c}.blue{background:#1766a5}.red{background:#852d35}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+.circle{width:100%;aspect-ratio:1;border-radius:50%;border:3px solid #303b48;background:#1c242e;color:white;font-size:16px;font-weight:bold}
+.scan{border-color:#20c979}.manual{border-color:#e5a52b}.photo{border-color:#3999e9}
+.panel{background:#1a2028;border:1px solid #303944;border-radius:13px;padding:14px;margin:11px 0}
+.item{padding:13px;background:#202832;border-radius:10px;margin:8px 0;border:1px solid #303b46}
+.item strong{display:block;margin-bottom:5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .mode{display:flex;gap:7px}
-.mode button{flex:1;padding:11px 5px;background:#273340;color:white;border:1px solid #394451;border-radius:8px}
+.mode button{flex:1;padding:11px 4px;background:#273340;color:white;border:1px solid #394451;border-radius:8px}
 .mode button.active{background:#087e4c;border-color:#20c979}
-.suggestion{font-size:12px;color:#66b7ff;padding:4px 8px}
-.signal{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.signal span{font-size:13px}
-.signal b{font-size:12px;color:#e5a52b}
+.card{background:#1c242e;border:1px solid #303944;border-radius:11px;padding:12px;min-width:0}
+.card-name{font-size:12px;color:#b8c2d0;min-height:30px}
+.card-value{font-size:25px;font-weight:bold;margin:7px 0;color:#f1f3f5}
+.card-unit{font-size:12px;color:#aab3bf}
+.track{height:8px;background:#343e49;border-radius:8px;overflow:hidden;margin:8px 0}
+.track span{display:block;height:100%;width:0;background:#64748b}
+.status{font-size:11px;color:#9aa5b1}
+.range-label{font-size:10px;color:#8995a3}
+.suggestions{font-size:12px;color:#66b7ff;padding:5px}
+.photo-preview{width:100%;max-height:300px;object-fit:contain;border-radius:10px;margin-top:12px}
+textarea{width:100%;min-height:85px;background:#1c242e;color:white;border:1px solid #394451;border-radius:9px;padding:12px;font-size:15px}
+footer{text-align:center;color:#66717d;font-size:11px;padding:25px}
+canvas{width:100%;height:180px;background:#131a22;border-radius:9px}
+.tab{display:flex;gap:7px;flex-wrap:wrap}
+.tab button{flex:1;min-width:100px}
 </style>
 </head>
 <body>
@@ -50,415 +54,360 @@ footer{text-align:center;color:#66717d;font-size:11px;padding:25px}
 <h1>GAVRILA DIAGNOSTIC PRO</h1>
 <p>Интеллектуальная автомобильная диагностика</p>
 </header>
-
 <main>
+
 <section id="home" class="screen active">
 <h2>Главное меню</h2>
 <p>Выбери способ определения автомобиля.</p>
 <div class="menu">
 <button class="circle scan" onclick="scanCar()">SCAN</button>
-<button class="circle manual" onclick="showScreen('manual')">MANUAL</button>
-<button class="circle photo" onclick="showScreen('photo')">PHOTO</button>
+<button class="circle manual" onclick="show('manual')">MANUAL</button>
+<button class="circle photo" onclick="show('photo')">PHOTO</button>
 </div>
-
 <div class="panel">
-<strong>Состояние системы</strong>
-<p id="obdStatus">OBD: адаптер не подключён</p>
-<p class="small">Реальные данные появятся после подключения совместимого адаптера.</p>
+<b>Состояние системы</b>
+<p id="connectionStatus">OBD: адаптер не подключён</p>
+<p class="small">Реальные параметры появятся после подключения и настройки совместимого адаптера.</p>
 </div>
-
-<input id="globalSearch" list="searchHints" placeholder="Поиск: автомобиль, двигатель, датчик, ошибка">
-<datalist id="searchHints">
-<option value="Hyundai"><option value="Kia"><option value="Mercedes-Benz">
-<option value="Volkswagen"><option value="Toyota"><option value="Nissan">
-<option value="Renault"><option value="Ford"><option value="BMW">
-<option value="ДПКВ"><option value="ДПРВ"><option value="MAF">
-<option value="MAP"><option value="P0171"><option value="P0134">
+<input id="search" list="hints" placeholder="Поиск автомобиля, двигателя, датчика, ошибки">
+<datalist id="hints">
+<option>Mercedes-Benz</option><option>Volkswagen</option><option>Hyundai</option>
+<option>Kia</option><option>Toyota</option><option>Nissan</option>
+<option>Renault</option><option>Ford</option><option>BMW</option>
+<option>Audi</option><option>Opel</option><option>Peugeot</option>
+<option>P0171</option><option>P0134</option><option>ДПКВ</option>
+<option>ДПРВ</option><option>MAF</option><option>MAP</option>
 </datalist>
-<button class="btn blue" onclick="doSearch()">ПОИСК</button>
-<button class="btn" onclick="showScreen('live')">ПАРАМЕТРЫ ДВИГАТЕЛЯ</button>
-<button class="btn" onclick="showScreen('sensors')">БАЗА ДАТЧИКОВ</button>
-<button class="btn" onclick="showScreen('osc')">ОСЦИЛЛОГРАММЫ</button>
-<button class="btn" onclick="showScreen('voice')">ГОЛОСОВОЙ ГАВРИЛА</button>
+<button class="btn blue" onclick="searchAll()">ПОИСК</button>
+<button class="btn" onclick="show('live')">ПАРАМЕТРЫ ДВИГАТЕЛЯ</button>
+<button class="btn" onclick="show('sensors')">БАЗА ДАТЧИКОВ</button>
+<button class="btn" onclick="show('osc')">ОСЦИЛЛОГРАММЫ</button>
+<button class="btn" onclick="show('voice')">ГОЛОСОВОЙ ПОМОЩНИК</button>
 </section>
 
 <section id="manual" class="screen">
-<button class="back" onclick="showScreen('home')">← Назад</button>
+<button class="back" onclick="show('home')">← Назад</button>
 <h2>Ручной выбор автомобиля</h2>
-<input id="brand" list="brands" placeholder="Марка автомобиля" onblur="correctField(this)">
+<input id="brand" list="brands" placeholder="Марка автомобиля">
 <datalist id="brands">
-<option value="Mercedes-Benz"><option value="Volkswagen"><option value="Hyundai">
-<option value="Kia"><option value="Toyota"><option value="Nissan">
-<option value="Renault"><option value="Ford"><option value="BMW">
-<option value="Audi"><option value="Opel"><option value="Peugeot">
-<option value="Citroen"><option value="Mitsubishi"><option value="Honda">
-<option value="Mazda"><option value="Skoda"><option value="Volvo">
+<option>Mercedes-Benz</option><option>Volkswagen</option><option>Hyundai</option>
+<option>Kia</option><option>Toyota</option><option>Nissan</option>
+<option>Renault</option><option>Ford</option><option>BMW</option>
+<option>Audi</option><option>Opel</option><option>Peugeot</option>
+<option>Citroen</option><option>Mitsubishi</option><option>Honda</option>
+<option>Mazda</option><option>Skoda</option><option>Volvo</option>
 </datalist>
 <input id="model" placeholder="Модель">
 <input id="year" placeholder="Год выпуска" inputmode="numeric">
-<input id="engine" placeholder="Двигатель">
+<input id="engine" placeholder="Двигатель / объём / код">
 <input id="fuel" placeholder="Тип топлива">
 <input id="gearbox" placeholder="Коробка передач">
 <button class="btn green" onclick="saveCar()">СОХРАНИТЬ АВТОМОБИЛЬ</button>
-<p class="small" id="correctionInfo"></p>
+<p id="correctionInfo" class="small"></p>
 </section>
 
 <section id="photo" class="screen">
-<button class="back" onclick="showScreen('home')">← Назад</button>
+<button class="back" onclick="show('home')">← Назад</button>
 <h2>Фото автомобиля</h2>
-<p>Сфотографируй автомобиль, VIN, техпаспорт или двигатель.</p>
+<p>Выбери фотографию VIN, техпаспорта, двигателя или автомобиля.</p>
 <input type="file" id="photoInput" accept="image/*" capture="environment">
 <img id="photoPreview" class="photo-preview" style="display:none">
-<p class="small">Пока доступен просмотр фотографии. Автоматическое распознавание подключим отдельно.</p>
+<p class="small">Фотография пока только отображается. Автоматическое распознавание VIN будет отдельным модулем.</p>
 </section>
 
 <section id="results" class="screen">
-<button class="back" onclick="showScreen('home')">← Главное меню</button>
-<h2>Результаты диагностики</h2>
+<button class="back" onclick="show('home')">← Главное меню</button>
+<h2>Автомобиль</h2>
 <div id="carInfo" class="panel"></div>
 <div class="panel">
-<strong>Примеры диагностических кодов</strong>
-<p class="small">Это демонстрационные примеры, не результаты сканирования.</p>
-<div class="item" onclick="showFault('P0171')"><strong class="bad">P0171</strong>Бедная топливная смесь</div>
-<div class="item" onclick="showFault('P0134')"><strong class="bad">P0134</strong>Нет активности датчика кислорода</div>
+<b>Диагностические ошибки</b>
+<p class="small">Примеры кодов, не считанные ошибки автомобиля.</p>
+<div class="item" onclick="fault('P0171')"><strong>P0171</strong>Бедная топливная смесь</div>
+<div class="item" onclick="fault('P0134')"><strong>P0134</strong>Нет активности датчика кислорода</div>
 </div>
-<button class="btn" onclick="showScreen('sensors')">БАЗА ДАТЧИКОВ</button>
 </section>
 
-<section id="fault" class="screen">
-<button class="back" onclick="showScreen('results')">← К результатам</button>
-<h2 id="faultTitle">Ошибка</h2>
-<div id="faultInfo" class="panel"></div>
+<section id="faultScreen" class="screen">
+<button class="back" onclick="show('results')">← Назад</button>
+<h2 id="faultTitle"></h2>
+<div id="faultText" class="panel"></div>
+</section>
+
+<section id="live" class="screen">
+<button class="back" onclick="show('home')">← Назад</button>
+<h2>Параметры двигателя</h2>
+<div class="mode">
+<button id="mOFF" onclick="setMode('OFF')">OFF</button>
+<button id="mKOEO" class="active" onclick="setMode('KOEO')">KOEO</button>
+<button id="mRUN" onclick="setMode('RUN')">RUN</button>
+</div>
+<p id="modeDescription" class="small">Зажигание включено, двигатель не работает.</p>
+<div class="panel">
+<b id="liveStatus">Нет подключения к ЭБУ</b>
+<p class="small">Значения не подставляются искусственно. При отсутствии данных будет показано «Нет данных».</p>
+</div>
+<div id="liveCards" class="grid"></div>
 </section>
 
 <section id="sensors" class="screen">
-<button class="back" onclick="showScreen('home')">← Назад</button>
+<button class="back" onclick="show('home')">← Назад</button>
 <h2>База датчиков</h2>
-<p class="small">Точные нормы и распиновки зависят от автомобиля и двигателя.</p>
+<input id="sensorSearch" placeholder="Найти датчик..." oninput="renderSensors()">
 <div id="sensorList"></div>
 </section>
 
 <section id="sensorDetail" class="screen">
-<button class="back" onclick="showScreen('sensors')">← К датчикам</button>
-<h2 id="sensorTitle"></h2>
+<button class="back" onclick="show('sensors')">← К датчикам</button>
+<h2 id="sensorName"></h2>
 <div id="sensorInfo" class="panel"></div>
 </section>
 
-<section id="live" class="screen">
-<button class="back" onclick="showScreen('home')">← Назад</button>
-<h2>Параметры двигателя</h2>
-<div class="mode">
-<button id="modeOFF" onclick="setMode('OFF')">OFF</button>
-<button id="modeKOEO" class="active" onclick="setMode('KOEO')">KOEO</button>
-<button id="modeRUN" onclick="setMode('RUN')">RUN</button>
-</div>
-<p class="small" id="modeInfo">Зажигание включено, двигатель не работает.</p>
-<div class="panel">
-<strong id="liveConnection">Нет подключения к OBD</strong>
-<p class="small">Пока адаптер не подключён, фактические значения датчиков недоступны.</p>
-</div>
-<div class="grid" id="liveValues"></div>
-</section>
-
 <section id="osc" class="screen">
-<button class="back" onclick="showScreen('home')">← Назад</button>
+<button class="back" onclick="show('home')">← Назад</button>
 <h2>Осциллограммы</h2>
-<p>Отдельный раздел измерения и анализа сигналов.</p>
 <div class="panel">
-<strong>OBD-графики параметров</strong>
-<p class="small">Обороты RPM, MAP, MAF, ECT, TPS, лямбда-зонды, топливные коррекции и другие поддерживаемые PID.</p>
-<div class="signal"><span>OBD-графики</span><b>Нужен адаптер</b></div>
+<b>1. Графики параметров OBD</b>
+<p class="small">RPM, MAP, MAF, ECT, IAT, TPS, нагрузка, коррекции топлива, лямбда-зонды, скорость и другие поддерживаемые PID.</p>
+<div class="item">OBD-графики — требуется подключение адаптера и получение PID.</div>
 </div>
 <div class="panel">
-<strong>Электрические сигналы</strong>
-<div class="item"><strong>ДПКВ / CKP</strong><span class="small">Сигнал датчика коленвала</span></div>
-<div class="item"><strong>ДПРВ / CMP</strong><span class="small">Сигнал датчика распредвала</span></div>
-<div class="item"><strong>Форсунки</strong><span class="small">Импульсы управления</span></div>
-<div class="item"><strong>Катушки зажигания</strong><span class="small">Первичные цепи управления</span></div>
-<div class="item"><strong>CAN-H / CAN-L</strong><span class="small">Сигналы шины CAN</span></div>
-<p class="small">Для настоящих электрических осциллограмм нужен внешний автомобильный осциллограф. Обычный ELM327 не измеряет эти сигналы.</p>
+<b>2. Электрические осциллограммы</b>
+<div class="item">ДПКВ / CKP — сигнал коленвала</div>
+<div class="item">ДПРВ / CMP — сигнал распредвала</div>
+<div class="item">Форсунки — управляющие импульсы</div>
+<div class="item">Катушки — первичные цепи зажигания</div>
+<div class="item">CAN-H / CAN-L — сигналы шины</div>
+<p class="small">Для измерения электрических сигналов нужен внешний автомобильный осциллограф. Обычный ELM327 не заменяет его.</p>
 </div>
 <div class="panel">
-<strong>Состояние измерений</strong>
-<p id="oscStatus">Нет адаптера и измерительного оборудования. Осциллограммы не записываются.</p>
+<b>Состояние</b>
+<p id="oscStatus">Измерительное оборудование не подключено. Графики пока не записываются.</p>
 </div>
 </section>
 
 <section id="voice" class="screen">
-<button class="back" onclick="showScreen('home')">← Назад</button>
+<button class="back" onclick="show('home')">← Назад</button>
 <h2>Голосовой помощник Гаврила</h2>
 <div class="panel">
-<p id="voiceStatus">Голосовой режим выключен.</p>
-<button class="btn green" onclick="startVoice()">НАЧАТЬ СЛУШАТЬ</button>
+<p id="voiceStatus">Голосовой ввод готов к запуску.</p>
+<button class="btn green" id="listenButton" onclick="startVoice()">НАЧАТЬ ГОВОРИТЬ</button>
 <button class="btn red" onclick="stopVoice()">ОСТАНОВИТЬ</button>
-<textarea id="voiceText" placeholder="Скажи или напиши запрос..."></textarea>
-<button class="btn blue" onclick="askGavrila()">ОТПРАВИТЬ ВОПРОС</button>
+<textarea id="voiceText" placeholder="Здесь появится распознанная речь. Можно также написать запрос вручную."></textarea>
+<button class="btn blue" onclick="askGavrila()">ОТПРАВИТЬ ЗАПРОС</button>
 <p id="voiceAnswer"></p>
 </div>
 </section>
+
 </main>
 <footer>GAVRILA DIAGNOSTIC PRO</footer>
 
-<script>
-let currentCar={};
-let recognition=null;
-let currentMode='KOEO';
+<script type="module">
+import { Capacitor } from '@capacitor/core';
+import { SpeechRecognition } from '@capacitor-community/speech-recognition';
 
-function showScreen(id){
- document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
- const screen=document.getElementById(id);
- if(screen)screen.classList.add('active');
-}
+const $=id=>document.getElementById(id);
+let car={},mode='KOEO',nativeListening=false,webRecognition=null;
 
-function correctText(text){
- let s=(text||'').trim();
- const aliases={
-  'мерс':'Mercedes-Benz','мерседес':'Mercedes-Benz',
-  'хундай':'Hyundai','хёндай':'Hyundai','хендай':'Hyundai',
-  'киа':'Kia','фольксваген':'Volkswagen','фольцваген':'Volkswagen',
-  'тойота':'Toyota','ниссан':'Nissan','рено':'Renault',
-  'бмв':'BMW','ауди':'Audi','опель':'Opel',
-  'пежо':'Peugeot','ситроен':'Citroen','шкода':'Skoda'
- };
- const key=s.toLowerCase();
- return aliases[key]||s;
-}
-
-function correctField(field){
- const before=field.value;
- const after=correctText(before);
- if(after!==before){
-  field.value=after;
-  document.getElementById('correctionInfo').textContent='Исправлено: '+before+' → '+after;
- }
-}
-
-function doSearch(){
- const input=document.getElementById('globalSearch');
- let q=input.value.trim();
- if(!q)return;
- q=correctText(q);
- input.value=q;
- const upper=q.toUpperCase();
- if(faults[upper]){showFault(upper);return;}
- const found=sensors.findIndex(s=>s[0].toLowerCase().includes(q.toLowerCase()));
- if(found>=0){openSensor(found);return;}
- document.getElementById('voiceText').value=q;
- document.getElementById('voiceAnswer').textContent='Поиск: '+q+'. Уточни марку, модель или полный код ошибки.';
- showScreen('voice');
-}
-
-function saveCar(){
- currentCar={
-  brand:correctText(document.getElementById('brand').value),
-  model:document.getElementById('model').value,
-  year:document.getElementById('year').value,
-  engine:document.getElementById('engine').value,
-  fuel:document.getElementById('fuel').value,
-  gearbox:document.getElementById('gearbox').value
- };
- if(!currentCar.brand||!currentCar.model){
-  alert('Укажи марку и модель автомобиля.');return;
- }
- document.getElementById('brand').value=currentCar.brand;
- document.getElementById('carInfo').innerHTML=
-  '<strong>'+escapeHTML(currentCar.brand)+' '+escapeHTML(currentCar.model)+'</strong>'+
-  '<p>'+escapeHTML(currentCar.year)+' · '+escapeHTML(currentCar.engine)+'</p>'+
-  '<p>'+escapeHTML(currentCar.fuel)+' · '+escapeHTML(currentCar.gearbox)+'</p>';
- showScreen('results');
-}
-
-function escapeHTML(v){
- return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-
-function scanCar(){
- alert('OBD пока не подключён. Для реального сканирования потребуется совместимый адаптер.');
-}
-
-const faults={
- P0171:{
-  title:'P0171 — бедная топливная смесь',
-  text:'Возможные причины:<br>Подсос воздуха.<br>Низкое давление топлива.<br>Загрязнение MAF.<br>Утечка во впуске.<br><br>Порядок проверки:<br>1. Проверить герметичность впуска.<br>2. Посмотреть STFT и LTFT.<br>3. Проверить давление топлива.<br>4. Проверить показания MAF.'
- },
- P0134:{
-  title:'P0134 — нет активности датчика кислорода',
-  text:'Возможные причины:<br>Неисправность датчика.<br>Обрыв проводки.<br>Нет питания или массы.<br>Неисправность цепи управления.<br><br>Порядок проверки:<br>1. Проверить разъём.<br>2. Проверить питание и массу.<br>3. Посмотреть сигнал сканером.<br>4. Проверить датчик по заводской процедуре.'
- }
+window.show=id=>{
+ document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
+ $(id)?.classList.add('active');
 };
 
-function showFault(code){
- document.getElementById('faultTitle').textContent=faults[code].title;
- document.getElementById('faultInfo').innerHTML=faults[code].text;
- showScreen('fault');
+const aliases={
+ 'мерс':'Mercedes-Benz','мерседес':'Mercedes-Benz','мерседес бенц':'Mercedes-Benz',
+ 'хундай':'Hyundai','хёндай':'Hyundai','хендай':'Hyundai','хенде':'Hyundai',
+ 'киа':'Kia','кия':'Kia','фольксваген':'Volkswagen','фольцваген':'Volkswagen',
+ 'фольц':'Volkswagen','тойота':'Toyota','ниссан':'Nissan','рено':'Renault',
+ 'бмв':'BMW','бэха':'BMW','ауди':'Audi','опель':'Opel','пежо':'Peugeot',
+ 'ситроен':'Citroen','шкода':'Skoda','мазда':'Mazda','митсубиси':'Mitsubishi'
+};
+function correct(text){
+ let s=(text||'').trim();
+ const key=s.toLocaleLowerCase('ru');
+ if(aliases[key])return aliases[key];
+ return s;
+}
+function safe(s){
+ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-const sensors=[
- ['ДПКВ — датчик коленвала','Определяет положение и обороты коленвала.','Обычно возле задающего диска: на блоке двигателя, картере или возле шкива.','Индуктивный датчик проверяется сопротивлением и переменным сигналом. Hall проверяется питанием и импульсным сигналом.'],
- ['ДПРВ — датчик распредвала','Определяет фазу вращения распредвала.','Обычно в головке блока возле распределительного вала.','Проверить питание, массу и импульсный сигнал. Сравнить сигнал с ДПКВ осциллографом.'],
- ['MAF — датчик массового расхода воздуха','Измеряет количество поступающего воздуха.','Во впускном тракте после воздушного фильтра.','Проверить питание, массу и сигнал. Сравнить показания на холостом ходу и под нагрузкой.'],
- ['MAP — датчик абсолютного давления','Измеряет давление во впускном коллекторе.','На впускном коллекторе или соединён с ним шлангом.','Проверить опорное питание, массу и сигнал.'],
- ['ECT — датчик температуры ОЖ','Передаёт температуру охлаждающей жидкости.','Обычно в корпусе термостата, головке блока или патрубке.','На холодном моторе показания должны быть близки к окружающей температуре. Проверить сопротивление по спецификации.'],
- ['IAT — датчик температуры воздуха','Измеряет температуру поступающего воздуха.','Во впускном тракте, иногда встроен в MAF или MAP.','На холодном автомобиле показания обычно близки к окружающей температуре.'],
- ['TPS — датчик положения дросселя','Сообщает положение дроссельной заслонки.','На корпусе дроссельной заслонки или встроен в электронный привод.','Проверить питание, массу и плавность изменения сигнала.'],
- ['O2 — кислородный датчик','Контролирует кислород в выхлопных газах.','В выпускном коллекторе или выхлопной трубе.','Проверить нагреватель, проводку и сигнал.']
-];
-
-function renderSensors(){
- const list=document.getElementById('sensorList');
- list.innerHTML='';
- sensors.forEach((s,i)=>{
-  const div=document.createElement('div');
-  div.className='item';
-  div.innerHTML='<strong>'+s[0]+'</strong><span class="small">Назначение и проверка</span>';
-  div.onclick=()=>openSensor(i);
-  list.appendChild(div);
- });
-}
-
-function openSensor(i){
- const s=sensors[i];
- document.getElementById('sensorTitle').textContent=s[0];
- document.getElementById('sensorInfo').innerHTML=
-  '<b>Назначение</b><p>'+s[1]+'</p>'+
-  '<b>Расположение</b><p>'+s[2]+'</p>'+
-  '<b>Проверка</b><p>'+s[3]+'</p>'+
-  '<p class="small">Точные распиновки, цвета проводов и нормативы уточняются по конкретному автомобилю.</p>';
- showScreen('sensorDetail');
-}
-
-const liveParams=[
- ['Обороты двигателя','об/мин'],
- ['Температура ОЖ','°C'],
- ['Температура воздуха','°C'],
- ['Напряжение ЭБУ','В'],
- ['Давление MAP','кПа'],
- ['Расход MAF','г/с'],
- ['Положение дросселя','%'],
- ['Нагрузка двигателя','%'],
- ['Коррекция STFT','%'],
- ['Коррекция LTFT','%'],
- ['Скорость автомобиля','км/ч'],
- ['Лямбда-зонд','В']
-];
-
-function setMode(mode){
- currentMode=mode;
- ['OFF','KOEO','RUN'].forEach(m=>{
-  document.getElementById('mode'+m).classList.toggle('active',m===mode);
- });
- const descriptions={
-  OFF:'Зажигание выключено. Опрос ЭБУ не выполняется.',
-  KOEO:'Зажигание включено, двигатель не работает.',
-  RUN:'Двигатель работает. Доступны параметры поддерживаемых PID.'
+window.saveCar=()=>{
+ car={
+  brand:correct($('brand').value),model:$('model').value.trim(),
+  year:$('year').value.trim(),engine:$('engine').value.trim(),
+  fuel:$('fuel').value.trim(),gearbox:$('gearbox').value.trim()
  };
- document.getElementById('modeInfo').textContent=descriptions[mode];
- renderLive();
+ if(!car.brand||!car.model){alert('Укажи марку и модель автомобиля.');return;}
+ $('brand').value=car.brand;
+ $('correctionInfo').textContent='Название марки проверено: '+car.brand;
+ $('carInfo').innerHTML='<b>'+safe(car.brand)+' '+safe(car.model)+'</b><p>'+
+  safe(car.year)+' · '+safe(car.engine)+'</p><p>'+safe(car.fuel)+' · '+safe(car.gearbox)+'</p>';
+ show('results');
+};
+
+const sensorData=[
+ ['ДПКВ / CKP','Определяет положение и частоту вращения коленвала.','Около задающего диска: блок двигателя, картер или зона шкива.','Тип датчика бывает индуктивный или Hall. Проверять по схеме конкретного двигателя.'],
+ ['ДПРВ / CMP','Определяет фазу вращения распредвала.','Обычно головка блока возле распределительного вала.','Проверить питание, массу и форму сигнала; сравнить с ДПКВ.'],
+ ['MAF','Измеряет массовый расход воздуха.','Во впуске после воздушного фильтра.','Проверить питание, массу, сигнал и реакцию на изменение нагрузки.'],
+ ['MAP','Измеряет абсолютное давление во впуске.','На впускном коллекторе или соединён с ним каналом.','Сравнить с BARO при включённом зажигании и неработающем двигателе, если PID поддерживается.'],
+ ['ECT','Измеряет температуру охлаждающей жидкости.','Корпус термостата, головка блока или патрубок.','На холодном моторе сравнить с температурой окружающего воздуха.'],
+ ['IAT','Измеряет температуру входящего воздуха.','Во впускном тракте; иногда встроен в MAF или MAP.','На холодном автомобиле сравнить с температурой окружающей среды.'],
+ ['TPS','Положение дроссельной заслонки.','Корпус дроссельной заслонки или электронный привод.','Проверить плавность изменения показания и отсутствие провалов.'],
+ ['O2 / Lambda','Контролирует кислород в выхлопе.','В выпускном коллекторе или выхлопной трубе.','Проверить тип датчика, нагреватель и сигнал по заводской процедуре.'],
+ ['APP','Положение педали акселератора.','Узел педали газа.','Сравнить каналы APP1 и APP2 по документации автомобиля.'],
+ ['BARO','Атмосферное давление.','Часто рассчитывается ЭБУ или измеряется отдельным датчиком.','Сравнить с местным атмосферным давлением с учётом единиц и условий.']
+];
+
+window.renderSensors=()=>{
+ const q=($('sensorSearch')?.value||'').toLowerCase();
+ $('sensorList').innerHTML='';
+ sensorData.forEach((s,i)=>{
+  if(!s.join(' ').toLowerCase().includes(q))return;
+  const d=document.createElement('div');d.className='item';
+  d.innerHTML='<strong>'+safe(s[0])+'</strong><span class="small">Назначение, расположение и проверка</span>';
+  d.onclick=()=>openSensor(i);$('sensorList').appendChild(d);
+ });
+};
+function openSensor(i){
+ const s=sensorData[i];$('sensorName').textContent=s[0];
+ $('sensorInfo').innerHTML='<b>Назначение</b><p>'+safe(s[1])+'</p>'+
+ '<b>Расположение</b><p>'+safe(s[2])+'</p>'+
+ '<b>Проверка</b><p>'+safe(s[3])+'</p>'+
+ '<p class="small">Распиновка, цвета проводов и нормативы уточняются по VIN и коду двигателя.</p>';
+ show('sensorDetail');
 }
 
+const params={
+ OFF:[['Напряжение питания','В']],
+ KOEO:[['Обороты двигателя','об/мин'],['Температура ОЖ','°C'],['Температура воздуха','°C'],['Давление MAP','кПа'],['Давление BARO','кПа'],['Положение дросселя','%'],['Положение педали','%'],['Напряжение ЭБУ','В'],['Скорость','км/ч']],
+ RUN:[['Обороты двигателя','об/мин'],['Температура ОЖ','°C'],['Температура воздуха','°C'],['Давление MAP','кПа'],['Расход MAF','г/с'],['Нагрузка двигателя','%'],['Положение дросселя','%'],['Коррекция STFT','%'],['Коррекция LTFT','%'],['Лямбда-зонд','В'],['Напряжение ЭБУ','В'],['Скорость','км/ч'],['Давление топлива','кПа']]
+};
+window.setMode=m=>{
+ mode=m;
+ ['OFF','KOEO','RUN'].forEach(x=>$('m'+x).classList.toggle('active',x===m));
+ $('modeDescription').textContent={
+ OFF:'Зажигание выключено. Опрос ЭБУ не выполняется.',
+ KOEO:'Зажигание включено, двигатель не работает.',
+ RUN:'Двигатель запущен. Доступны только поддерживаемые параметры.'
+ }[m];
+ renderLive();
+};
 function renderLive(){
- const box=document.getElementById('liveValues');
- box.innerHTML='';
- let allowed=liveParams;
- if(currentMode==='OFF'){
-  allowed=[['Напряжение питания адаптера','В']];
- }else if(currentMode==='KOEO'){
-  allowed=liveParams.filter(p=>!['Расход MAF','Коррекция STFT','Коррекция LTFT','Лямбда-зонд','Нагрузка двигателя'].includes(p[0]));
- }
- allowed.forEach(p=>{
-  const div=document.createElement('div');
-  div.className='panel';
-  div.innerHTML='<span class="small">'+p[0]+'</span>'+
-   '<div class="value">— <span style="font-size:13px">'+p[1]+'</span></div>'+
-   '<div class="range"><span></span></div>'+
-   '<div class="status" style="color:#9AA5B1">Нет данных от ЭБУ</div>';
-  box.appendChild(div);
+ $('liveCards').innerHTML='';
+ params[mode].forEach(([name,unit])=>{
+  const d=document.createElement('div');d.className='card';
+  d.innerHTML='<div class="card-name">'+safe(name)+'</div>'+
+  '<div class="card-value">— <span class="card-unit">'+safe(unit)+'</span></div>'+
+  '<div class="track"><span></span></div>'+
+  '<div class="status">Нет данных от ЭБУ</div>'+
+  '<div class="range-label">Норматив зависит от автомобиля и режима</div>';
+  $('liveCards').appendChild(d);
  });
 }
-function updateLive(){renderLive();}
+window.scanCar=()=>alert('Адаптер OBD пока не подключён. Автоматическое сканирование появится после настройки связи с адаптером.');
 
-const photoInput=document.getElementById('photoInput');
-photoInput.addEventListener('change',function(){
- const file=this.files[0];
- if(!file)return;
+const faultData={
+ P0171:['P0171 — бедная топливная смесь','Возможные причины: подсос воздуха, низкое давление топлива, загрязнение MAF, утечки во впуске. Проверить герметичность впуска, STFT/LTFT, давление топлива и показания MAF.'],
+ P0134:['P0134 — нет активности датчика кислорода','Возможные причины: датчик, нагреватель, питание, масса, проводка или отсутствие сигнала. Проверить разъём, питание, нагреватель и показания сканера.']
+};
+window.fault=code=>{
+ $('faultTitle').textContent=faultData[code][0];
+ $('faultText').textContent=faultData[code][1];
+ show('faultScreen');
+};
+window.searchAll=()=>{
+ let q=correct($('search').value);
+ $('search').value=q;
+ if(!q)return;
+ const code=q.toUpperCase();
+ if(faultData[code]){fault(code);return;}
+ const index=sensorData.findIndex(s=>s.join(' ').toLowerCase().includes(q.toLowerCase()));
+ if(index>=0){openSensor(index);return;}
+ $('voiceText').value=q;
+ $('voiceAnswer').textContent='Поиск: '+q+'. Уточни марку, модель или полный код ошибки.';
+ show('voice');
+};
+
+$('photoInput').addEventListener('change',e=>{
+ const file=e.target.files?.[0];if(!file)return;
  if(!file.type.startsWith('image/')){alert('Выбери изображение.');return;}
- const preview=document.getElementById('photoPreview');
- preview.src=URL.createObjectURL(file);
- preview.style.display='block';
+ $('photoPreview').src=URL.createObjectURL(file);
+ $('photoPreview').style.display='block';
 });
 
-function startVoice(){
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){
-  document.getElementById('voiceStatus').textContent=
-   'Распознавание речи недоступно в этом WebView. Проверь поддержку голосового ввода Android.';
-  return;
- }
+function acceptSpeech(text){
+ const result=correct(text);
+ $('voiceText').value=result;
+ $('search').value=result;
+ $('voiceStatus').textContent='Распознано: '+result;
+ if(result)window.askGavrila();
+}
+window.startVoice=async()=>{
+ $('voiceStatus').textContent='Проверяю разрешение и голосовой сервис...';
+ $('listenButton').disabled=true;
  try{
-  if(recognition)recognition.stop();
-  recognition=new SR();
-  recognition.lang='ru-RU';
-  recognition.continuous=false;
-  recognition.interimResults=true;
-  recognition.onstart=()=>{
-   document.getElementById('voiceStatus').textContent='Гаврила слушает...';
-  };
-  recognition.onresult=e=>{
-   let text='';
-   for(let i=e.resultIndex;i<e.results.length;i++){
-    text+=e.results[i][0].transcript;
+  if(Capacitor.isNativePlatform()){
+   const permission=await SpeechRecognition.requestPermissions();
+   if(permission.speechRecognition!=='granted'){
+    $('voiceStatus').textContent='Android не разрешил доступ к распознаванию речи. Проверь разрешение микрофона.';
+    return;
    }
-   document.getElementById('voiceText').value=correctText(text);
-   if(e.results[e.results.length-1].isFinal)askGavrila();
-  };
-  recognition.onerror=e=>{
-   document.getElementById('voiceStatus').textContent='Ошибка распознавания: '+e.error;
-  };
-  recognition.onend=()=>{
-   document.getElementById('voiceStatus').textContent='Прослушивание завершено.';
-  };
-  recognition.start();
+   const availability=await SpeechRecognition.available();
+   if(!availability.available){
+    $('voiceStatus').textContent='На телефоне не найден сервис распознавания речи. Установи или включи службу голосового ввода Google.';
+    return;
+   }
+   $('voiceStatus').textContent='Слушаю. Говори после появления окна распознавания.';
+   const result=await SpeechRecognition.start({
+    language:'ru-RU',maxResults:3,prompt:'Гаврила слушает. Говорите по-русски.',popup:true,partialResults:false
+   });
+   const words=result.matches?.[0]||'';
+   if(words)acceptSpeech(words);
+   else $('voiceStatus').textContent='Речь не распознана. Попробуй ещё раз.';
+  }else{
+   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+   if(!SR){$('voiceStatus').textContent='В браузере нет распознавания речи. Проверь голосовой ввод в установленном APK.';return;}
+   webRecognition=new SR();webRecognition.lang='ru-RU';webRecognition.maxAlternatives=3;
+   webRecognition.onresult=e=>acceptSpeech(e.results[0][0].transcript);
+   webRecognition.onerror=e=>$('voiceStatus').textContent='Ошибка распознавания: '+e.error;
+   webRecognition.onend=()=>{$('listenButton').disabled=false;};
+   webRecognition.start();
+  }
  }catch(err){
-  document.getElementById('voiceStatus').textContent='Не удалось запустить микрофон: '+err.message;
+  $('voiceStatus').textContent='Ошибка голосового модуля: '+(err?.message||String(err));
+ }finally{
+  $('listenButton').disabled=false;
  }
-}
+};
+window.stopVoice=async()=>{
+ try{
+  if(Capacitor.isNativePlatform())await SpeechRecognition.stop();
+  if(webRecognition)webRecognition.stop();
+ }catch(e){}
+ $('voiceStatus').textContent='Прослушивание остановлено.';
+ $('listenButton').disabled=false;
+};
+window.askGavrila=()=>{
+ const q=$('voiceText').value.toLowerCase();
+ let answer='Назови марку, модель, двигатель и симптомы. Разберём диагностику по шагам.';
+ if(q.includes('привет'))answer='Здорово, братуха! Гаврила на связи. Что диагностируем?';
+ else if(q.includes('ошиб')||q.includes('код'))answer='Назови полный код ошибки и автомобиль. Проверим причины и порядок диагностики.';
+ else if(q.includes('не завод')||q.includes('не запуска'))answer='Начни с питания ЭБУ, оборотов при прокрутке, давления топлива, искры и импульсов форсунок.';
+ else if(q.includes('датчик'))answer='Уточни датчик, марку, модель и двигатель. Проверим расположение, питание, массу и сигнал.';
+ else if(q.includes('осцилл'))answer='Для OBD-графиков нужен адаптер и поддерживаемые PID. Для сигналов ДПКВ, ДПРВ и форсунок нужен автомобильный осциллограф.';
+ else if(q.includes('температур'))answer='На холодном двигателе сравни ECT и IAT с температурой окружающего воздуха.';
+ $('voiceAnswer').textContent=answer;
+ try{
+  if('speechSynthesis' in window){
+   speechSynthesis.cancel();
+   const utterance=new SpeechSynthesisUtterance(answer);
+   utterance.lang='ru-RU';speechSynthesis.speak(utterance);
+  }
+ }catch(e){}
+};
 
-function stopVoice(){
- if(recognition)recognition.stop();
- document.getElementById('voiceStatus').textContent='Голосовой режим выключен.';
-}
-
-function askGavrila(){
- const q=correctText(document.getElementById('voiceText').value).toLowerCase();
- let answer='Укажи марку, модель, двигатель и симптомы. Разберём неисправность по шагам.';
- if(q.includes('ошиб')||q.includes('код')){
-  answer='Назови код ошибки полностью. Разберём причины и порядок проверки.';
- }else if(q.includes('датчик')){
-  answer='Назови датчик и автомобиль. Проверим расположение, питание, массу и сигнал.';
- }else if(q.includes('не завод')||q.includes('не запуска')){
-  answer='Проверь питание ЭБУ, обороты при прокрутке, давление топлива, искру и импульсы форсунок.';
- }else if(q.includes('температур')){
-  answer='На холодном двигателе сравни показания ECT с температурой окружающего воздуха.';
- }else if(q.includes('осцилл')){
-  answer='Для графиков OBD нужны поддерживаемые PID и адаптер. Для электрических сигналов ДПКВ, ДПРВ и форсунок нужен автомобильный осциллограф.';
- }else if(q.includes('привет')){
-  answer='Здорово, братуха! Гаврила на связи. Что диагностируем?';
- }
- document.getElementById('voiceAnswer').textContent=answer;
- if('speechSynthesis' in window){
-  speechSynthesis.cancel();
-  const speech=new SpeechSynthesisUtterance(answer);
-  speech.lang='ru-RU';
-  speechSynthesis.speak(speech);
- }
-}
-
-document.getElementById('globalSearch').addEventListener('keydown',e=>{
- if(e.key==='Enter')doSearch();
-});
-
-renderSensors();
-renderLive();
+$('search').addEventListener('keydown',e=>{if(e.key==='Enter')window.searchAll();});
+renderSensors();renderLive();
 </script>
 </body>
 </html>
