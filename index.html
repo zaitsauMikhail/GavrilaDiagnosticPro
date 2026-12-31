@@ -408,6 +408,256 @@ window.askGavrila=()=>{
 
 $('search').addEventListener('keydown',e=>{if(e.key==='Enter')window.searchAll();});
 renderSensors();renderLive();
+</script><style>
+#gavrilaVoice {
+  position:fixed; right:16px; bottom:18px; z-index:99999;
+  font-family:Arial,sans-serif; color:#fff;
+}
+#gavrilaMic {
+  width:64px;height:64px;border:0;border-radius:50%;
+  background:#168cff;color:white;font-size:27px;
+  box-shadow:0 0 18px #168cff88;
+}
+#gavrilaPanel {
+  display:none; position:absolute; right:0; bottom:76px;
+  width:280px; padding:16px; border-radius:18px;
+  background:#171d27; border:1px solid #34445a;
+  box-shadow:0 8px 30px #0009;
+}
+#gavrilaPanel button {
+  border:0;border-radius:10px;padding:10px 14px;
+  background:#168cff;color:white;margin:5px 4px 0 0;
+}
+#gavrilaStatus {color:#58b7ff;font-size:13px;margin:10px 0}
+#gavrilaText {font-size:14px;min-height:38px;line-height:1.4}
+</style>
+
+<div id="gavrilaVoice">
+  <button id="gavrilaMic" title="Голосовой помощник">🎙</button>
+  <div id="gavrilaPanel">
+    <b>ГАВРИЛА — голосовой помощник</b>
+    <div id="gavrilaStatus">Готов к работе</div>
+    <div id="gavrilaText">Нажми на микрофон и произнеси команду.</div>
+    <button id="gavrilaStart">Слушать</button>
+    <button id="gavrilaStop">Стоп</button>
+  </div>
+</div>
+
+<script type="module">
+(async () => {
+  const panel = document.getElementById('gavrilaPanel');
+  const mic = document.getElementById('gavrilaMic');
+  const startBtn = document.getElementById('gavrilaStart');
+  const stopBtn = document.getElementById('gavrilaStop');
+  const status = document.getElementById('gavrilaStatus');
+  const output = document.getElementById('gavrilaText');
+
+  let nativeSpeech = null;
+  let recognition = null;
+  let listening = false;
+  let nativeListener = null;
+
+  function say(text) {
+    output.textContent = text;
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'ru-RU';
+    utterance.rate = 1;
+    utterance.pitch = 1;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function setStatus(text) {
+    status.textContent = text;
+  }
+
+  function findAndClick(words) {
+    const buttons = [...document.querySelectorAll(
+      'button, [role="button"], a'
+    )];
+
+    const found = buttons.find(el => {
+      if (el.closest('#gavrilaVoice')) return false;
+      const text = (el.innerText || el.textContent || '')
+        .toLowerCase().replace(/\s+/g, ' ').trim();
+      return words.some(word => text.includes(word));
+    });
+
+    if (found) {
+      found.click();
+      return true;
+    }
+    return false;
+  }
+
+  function command(text) {
+    const t = text.toLowerCase().replace(/ё/g, 'е').trim();
+    output.textContent = 'Ты сказал: ' + text;
+
+    if (t.includes('помощь') || t.includes('что умеешь')) {
+      say('Я могу открыть сканирование, ручной поиск автомобиля, датчики, фото и осциллограммы.');
+      return;
+    }
+
+    const actions = [
+      { words:['сканирование','сканировать','скан'], find:['скан'] , answer:'Открываю сканирование.' },
+      { words:['ручной поиск','выбрать машину','выбор автомобиля','найти автомобиль'], find:['ручной поиск','автомобиль','машина'], answer:'Открываю выбор автомобиля.' },
+      { words:['датчики','параметры'], find:['датчики','сенсоры'], answer:'Открываю датчики.' },
+      { words:['осциллограммы','осциллограмма','осциллограф'], find:['осциллограмм','осциллограф'], answer:'Открываю осциллограммы.' },
+      { words:['фото','камера','сфотографировать'], find:['фото','камера'], answer:'Открываю фото.' }
+    ];
+
+    for (const action of actions) {
+      if (action.words.some(word => t.includes(word))) {
+        if (findAndClick(action.find)) say(action.answer);
+        else say('Не нашёл нужную кнопку на экране. Открой этот раздел вручную.');
+        return;
+      }
+    }
+
+    if (t.includes('стоп') || t.includes('замолчи')) {
+      stopListening();
+      window.speechSynthesis.cancel();
+      setStatus('Остановлен');
+      return;
+    }
+
+    say('Команду услышал, но пока не умею её выполнять. Скажи «помощь», чтобы узнать доступные команды.');
+  }
+
+  async function initNative() {
+    try {
+      const module = await import('@capacitor-community/speech-recognition');
+      nativeSpeech = module.SpeechRecognition;
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  async function startListening() {
+    if (listening) return;
+
+    setStatus('Проверяю микрофон...');
+    output.textContent = 'Говори после сигнала.';
+
+    if (nativeSpeech) {
+      try {
+        const available = await nativeSpeech.available();
+        if (!available.available) {
+          setStatus('Распознавание речи недоступно на устройстве');
+          say('На этом устройстве распознавание речи недоступно.');
+          return;
+        }
+
+        await nativeSpeech.requestPermissions();
+
+        nativeListener = await nativeSpeech.addListener(
+          'partialResults',
+          result => {
+            if (result.matches && result.matches.length) {
+              const phrase = result.matches[0];
+              output.textContent = 'Ты сказал: ' + phrase;
+              if (result.isFinal) {
+                command(phrase);
+                stopListening();
+              }
+            }
+          }
+        );
+
+        listening = true;
+        setStatus('Слушаю...');
+        mic.textContent = '🔴';
+
+        await nativeSpeech.start({
+          language: 'ru-RU',
+          maxResults: 5,
+          prompt: 'Говорите команду',
+          popup: false,
+          partialResults: true
+        });
+        return;
+      } catch (e) {
+        listening = false;
+        setStatus('Ошибка микрофона: ' + (e.message || e));
+        mic.textContent = '🎙';
+        return;
+      }
+    }
+
+    const SpeechAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechAPI) {
+      setStatus('Распознавание речи не поддерживается');
+      say('Распознавание речи недоступно. Проверь разрешения микрофона и поддержку речи на телефоне.');
+      return;
+    }
+
+    recognition = new SpeechAPI();
+    recognition.lang = 'ru-RU';
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    recognition.onstart = () => {
+      listening = true;
+      mic.textContent = '🔴';
+      setStatus('Слушаю...');
+    };
+
+    recognition.onresult = event => {
+      const phrase = event.results[0][0].transcript;
+      command(phrase);
+    };
+
+    recognition.onerror = event => {
+      setStatus('Ошибка распознавания: ' + event.error);
+      listening = false;
+      mic.textContent = '🎙';
+    };
+
+    recognition.onend = () => {
+      listening = false;
+      mic.textContent = '🎙';
+      if (status.textContent === 'Слушаю...') setStatus('Готов к работе');
+    };
+
+    try {
+      recognition.start();
+    } catch (e) {
+      setStatus('Не удалось запустить микрофон: ' + e.message);
+    }
+  }
+
+  async function stopListening() {
+    if (nativeSpeech && listening) {
+      try { await nativeSpeech.stop(); } catch(e) {}
+    }
+    if (nativeListener) {
+      try { await nativeListener.remove(); } catch(e) {}
+      nativeListener = null;
+    }
+    if (recognition && listening) {
+      try { recognition.stop(); } catch(e) {}
+    }
+    listening = false;
+    mic.textContent = '🎙';
+    setStatus('Готов к работе');
+  }
+
+  mic.addEventListener('click', () => {
+    panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+  });
+
+  startBtn.addEventListener('click', startListening);
+  stopBtn.addEventListener('click', stopListening);
+
+  await initNative();
+  setStatus(nativeSpeech
+    ? 'Голосовой модуль подключён'
+    : 'Проверка голосового модуля при запуске');
+})();
 </script>
 </body>
 </html>
