@@ -1,5 +1,5 @@
 
-name: Build GAVRILA DIAGNOSTIC PRO APK
+name: Build GAVRILA DIAGNOSTIC PRO
 
 on:
   workflow_dispatch:
@@ -8,45 +8,55 @@ on:
       - 'index.html'
       - '.github/workflows/build-apk.yml'
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Get project
+      - name: Получить проект
         uses: actions/checkout@v4
 
-      - name: Install Java
+      - name: Установить Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Install Node
+      - name: Установить Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      - name: Prepare Android project
+      - name: Установить Capacitor и голосовой модуль
         run: |
-          mkdir -p www
-          cp index.html www/index.html
           npm init -y
-          npm install @capacitor/core@6 @capacitor/android@6
+          npm install vite@5 @capacitor/core@6 @capacitor/android@6 @capacitor-community/speech-recognition@6.0.1
           npm install --save-dev @capacitor/cli@6
-          npm install @capacitor-community/speech-recognition@6.0.1
-          echo '{"appId":"com.gavrila.diagnosticpro","appName":"GAVRILA DIAGNOSTIC PRO","webDir":"www"}' > capacitor.config.json
+
+      - name: Настроить сборку
+        run: |
+          node -e "const fs=require('fs');const p=require('./package.json');p.scripts={build:'vite build'};fs.writeFileSync('package.json',JSON.stringify(p,null,2))"
+          echo '{"appId":"com.gavrila.diagnosticpro","appName":"GAVRILA DIAGNOSTIC PRO","webDir":"dist"}' > capacitor.config.json
+
+      - name: Собрать веб-приложение
+        run: npm run build
+
+      - name: Создать Android-приложение
+        run: |
           npx cap add android
           npx cap sync android
 
-      - name: Build APK
+      - name: Собрать APK
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Save APK
+      - name: Сохранить APK
         uses: actions/upload-artifact@v4
         with:
-          name: GAVRILA-DIAGNOSTIC-PRO-APK
+          name: GAVRILA-DIAGNOSTIC-PRO
           path: android/app/build/outputs/apk/debug/app-debug.apk
